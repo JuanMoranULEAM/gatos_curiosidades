@@ -13,6 +13,12 @@ ENV NGINX_WORKER_PROCESSES=auto
 # Instalar herramientas básicas (opcional)
 RUN apk add --no-cache curl
 
+# Crear directorios necesarios con permisos correctos para usuarios sin root
+RUN mkdir -p /tmp/client_body /tmp/proxy /tmp/fastcgi /tmp/uwsgi /tmp/scgi && \
+    chmod -R 777 /tmp && \
+    chown -R nginx:nginx /var/cache/nginx && \
+    chmod -R 777 /var/cache/nginx
+
 # Crear directorio de la aplicación
 WORKDIR /usr/share/nginx/html
 
@@ -24,7 +30,11 @@ COPY js/ ./js/
 # Copiar configuración personalizada de Nginx
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
-# Verificar que la configuración de Nginx sea válida
+# Asegurar que nginx puede escribir en los directorios necesarios
+RUN chown -R nginx:nginx /usr/share/nginx/html && \
+    chmod -R 755 /usr/share/nginx/html
+
+# Verificar que la configuración de Nginx sea válida (como usuario nginx)
 RUN nginx -t
 
 # Health check para OpenShift
@@ -38,4 +48,5 @@ EXPOSE 8080
 USER nginx
 
 # Comando por defecto: ejecutar Nginx en primer plano (daemon off)
-CMD ["nginx", "-g", "daemon off;"]
+# Las opciones aseguran que Nginx pueda escribir el PID en /tmp
+CMD ["nginx", "-g", "daemon off; pid /tmp/nginx.pid;"]
