@@ -1,0 +1,59 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE y editores
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node.js (aunque no lo usamos, por si acaso)
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Python (por si acaso)
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.env
+
+# Documentación no necesaria
+*.md
+docs
+examples
+
+# Archivos de compilación
+build
+dist
+target
+
+# Logs
+*.log
+logs
+
+# Archivos temporales
+.tmp
+temp
+
+# Control de versiones
+.hg
+.svn
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Otros
+*.bak
+.cache
+.pytest_cache
+.coverage
